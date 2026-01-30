@@ -1,0 +1,53 @@
+body{
+    background-color: #ffffff;
+}
+
+.encabezado{
+    background-color: gray;
+    color: white;
+    padding: 15px;
+}
+
+.formulario{
+    border: 1px solid gray;
+    width: 400px;
+    margin: 20px auto;
+    padding: 15px;
+    text-align: center;
+}
+
+.formulario input,
+.formulario select{
+    width: 90%;
+    margin-bottom: 10px;
+}
+
+.formulario button{
+    background-color: gray;
+    color: white;
+    border: none;
+    padding: 5px 15px;
+}
+
+.tabla{
+    width: 90%;
+    margin: auto;
+    text-align: center;
+}
+
+.tabla th{
+    background-color: lightgray;
+}
+
+.eliminar{
+    background-color: red;
+    color: white;
+    border: none;
+}
+
+.totales{
+    display: flex;
+    justify-content: space-around;
+    margin-top: 15px;
+    font-weight: bold;
+}

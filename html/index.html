@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agenda Telefonica</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+
+<section id="app" class="container-fluid">
+
+    <header class="encabezado text-center">
+        <h1>Agenda Telefonica</h1>
+    </header>
+
+    <div class="formulario">
+        <h3>Nuevo Contacto</h3>
+
+        <label>Nombre:</label>
+        <input type="text" v-model="nombre">
+
+        <label>Telefono:</label>
+        <input type="number" v-model="telefono">
+
+        <label>Categoria:</label>
+        <select v-model="categoria">
+            <option disabled value="">Seleccione</option>
+            <option>Familiar</option>
+            <option>Amistad</option>
+            <option>Trabajo</option>
+        </select>
+
+        <button @click="agregarContacto">Agregar</button>
+    </div>
+
+    <div v-if="contactos.length > 0">
+
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>Nombre</th>
+                    <th>Telefono</th>
+                    <th>Categoria</th>
+                    <th>Mensajes</th>
+                    <th>Llamadas</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr v-for="(c, index) in contactos" :key="index">
+                    <td>
+                        <button class="eliminar" @click="eliminarContacto(index)">x</button>
+                    </td>
+                    <td>{{ c.nombre }}</td>
+                    <td>{{ c.telefono }}</td>
+                    <td>{{ c.categoria }}</td>
+
+                    <td>
+                        <button @click="c.mensajes++">+</button>
+                        {{ c.mensajes }}
+                        <button @click="c.mensajes--" :disabled="c.mensajes==0">-</button>
+                    </td>
+
+                    <td>
+                        <button @click="c.llamadas++">+</button>
+                        {{ c.llamadas }}
+                        <button @click="c.llamadas--" :disabled="c.llamadas==0">-</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="totales">
+            <p>Contactos: {{ totalContactos }}</p>
+            <p>Total de Mensajes: {{ totalMensajes }}</p>
+            <p>Total de Llamadas: {{ totalLlamadas }}</p>
+        </div>
+
+    </div>
+
+    <p v-else class="text-center">No hay contactos registrados</p>
+
+</section>
+
+<script src="../js/vue.js"></script>
+<script src="../js/script.js"></script>
+</body>
+</html>
